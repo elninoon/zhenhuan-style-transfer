@@ -1,0 +1,33 @@
+# ============================================================
+# Qwen2.5 LoRA 微调项目依赖
+# 适配环境：Python 3.10+，CUDA 11.8 / 12.1，16-20GB 显存
+# 安装命令：pip install -r requirements.txt
+# ============================================================
+
+# ── 核心框架 ────────────────────────────────────────────────
+torch>=2.1.0                     # CUDA 版本请从 https://pytorch.org 手动安装
+transformers>=4.40.0             # Qwen2.5 支持需 4.37+
+datasets>=2.18.0                 # 数据加载与预处理
+accelerate>=0.27.0               # 多 GPU / 混合精度训练加速
+peft>=0.10.0                     # LoRA / QLoRA 适配器框架
+trl>=0.8.0                       # SFTTrainer（监督微调）
+
+# ── 量化支持（可选，8GB 以下显存时需要）─────────────────────
+# bitsandbytes>=0.43.0           # 4bit/8bit 量化，仅 Linux CUDA 支持
+
+# ── 评估指标 ────────────────────────────────────────────────
+sacrebleu>=2.3.1                 # BLEU 计算
+rouge-score>=0.1.2               # ROUGE 计算
+bert-score>=0.3.13               # BERTScore（需要下载 bert-base-chinese）
+jieba>=0.42.1                    # 中文分词（BLEU/ROUGE 预处理）
+
+# ── 工具库 ──────────────────────────────────────────────────
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.66.0
+sentencepiece>=0.1.99            # Qwen tokenizer 依赖
+protobuf>=3.20.0
+
+# ── 可视化（可选）───────────────────────────────────────────
+# matplotlib>=3.7.0
+# tensorboard>=2.13.0            # 训练曲线可视化（与 report_to="tensorboard" 配合）
